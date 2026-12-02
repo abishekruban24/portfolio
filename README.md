@@ -1,36 +1,67 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Abishek Ruban — Personal Developer Portfolio
+
+A placement-focused, modern developer portfolio built with **Next.js App Router**, **TypeScript**, **Tailwind CSS**, **Motion**, and **Lucide React**.
+
+## Features
+
+- **Centralized Configuration (`src/config/portfolio.ts`)**: Edit personal info, availability badge, email, LinkedIn, resume PDF path, skills, featured DevHire details, additional projects, and timeline placeholders in one typed file.
+- **Featured DevHire Showcase & Case Study (`/projects/devhire`)**: Prominent showcase with Live Demo and GitHub links, interactive screenshot preview tabs, and a dedicated architectural case study route.
+- **Honest Placeholder Handling**:
+  - **Resume buttons** (Navbar & Hero) stay hidden until `personal.resume.url` points to a valid PDF inside `public/`.
+  - **Email & LinkedIn** render clean non-broken placeholders until configured; Copy Email activates automatically once an email is set.
+  - **Additional project links** stay hidden until repository or live URLs are configured.
+- **Accessibility & Performance**: Semantic HTML, skip-to-content link, keyboard-accessible mobile drawer, `prefers-reduced-motion` support (`MotionConfig reducedMotion="user"`), SEO metadata, Open Graph image generation, `robots.txt`, and `sitemap.xml`.
+
+## Tech Stack
+
+- **Framework**: Next.js (App Router)
+- **Language**: TypeScript
+- **Styling**: Tailwind CSS
+- **Animation**: Motion (`motion/react`)
+- **Icons**: Lucide React
+- **Linting**: ESLint (`eslint-config-next`)
 
 ## Getting Started
 
-First, run the development server:
+1. Install dependencies:
+
+   ```bash
+   npm install
+   ```
+
+2. Run the development server:
+
+   ```bash
+   npm run dev
+   ```
+
+3. Open [http://localhost:3000](http://localhost:3000) in your browser.
+
+## Customizing Your Details
+
+Open [`src/config/portfolio.ts`](src/config/portfolio.ts) to update:
+
+1. **Resume PDF**:
+   - Place your resume PDF at `public/resume.pdf`.
+   - Set `personal.resume.url` to `"/resume.pdf"`.
+   - Both the Navbar **Resume** button and Hero **Download Resume** button will appear automatically.
+2. **Email & LinkedIn**:
+   - Set `personal.links.email` to your email address to enable `mailto:` and one-click **Copy Email**.
+   - Set `personal.links.linkedin` to your LinkedIn profile URL.
+3. **Education, Internships & Certifications**:
+   - Update `timeline.items` with your college name, degree, graduation year, verified internships, and certifications.
+4. **DevHire Screenshots**:
+   - Place screenshots in `public/images/devhire/` (e.g., `dashboard.png`, `workspace.png`, `evaluation.png`).
+   - Set `imageSrc` on each entry in `featuredProject.screenshots` (e.g., `"/images/devhire/dashboard.png"`).
+
+## Verification Commands
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npx tsc --noEmit
+npm run lint
+npm run build
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Deployment
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
-
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+This project is ready for zero-configuration deployment on Vercel. Connect the repository in Vercel or run `vercel` when ready to publish.
